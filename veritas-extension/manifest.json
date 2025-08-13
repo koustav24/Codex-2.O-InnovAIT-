@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Veritas Advanced - AI Fake News Detector",
+  "version": "2.0.0",
+  "description": "Advanced AI-powered fake news detection with real-time analysis",
+  
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  
+  "background": {
+  "service_worker": "background.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Veritas - Advanced Fake News Detection"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["vendor/tf.min.js", "classifier.js", "model/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
